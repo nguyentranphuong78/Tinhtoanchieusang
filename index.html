@@ -128,25 +128,6 @@ input[type=checkbox],input[type=range]{-webkit-appearance:auto;appearance:auto;m
   <h2>Thông số phòng và đèn</h2>
   <div class="fields" id="fields"></div>
   <p class="hint" id="thint"></p><p class="hint" id="chint"></p>
-  <div class="bar">
-    <label>Số cột<input id="cols" type="number" min="1" max="20" value="3"></label>
-    <label>Số hàng<input id="rows" type="number" min="1" max="20" value="3"></label>
-    <button class="p" id="auto">Xếp đèn theo lưới</button>
-    <button id="clear">Xóa hết đèn</button><button id="undoDel" disabled>Hoàn tác xóa (0)</button><button id="renum">Đánh số lại đèn</button><button id="addbar">Thêm LED thanh/dây</button><button id="zmode">Vẽ / sửa khu vực</button><button class="p" id="adv">Tư vấn vị trí đèn</button>
-  </div>
-  <div class="bar" id="alignbar">
-    <button id="mmode">Chọn nhiều đèn</button>
-    <button id="mselall">Chọn tất cả</button>
-    <button id="mclr">Bỏ chọn</button>
-    <button id="alignx">Thẳng hàng ngang (cùng Y)</button>
-    <button id="aligny">Thẳng hàng dọc (cùng X)</button>
-    <label style="width:120px">Giãn ngang dx (m)<input id="mdx" type="number" min="0" step="0.05" value="1.00"></label>
-    <button id="applydx">Chia ngang</button>
-    <label style="width:120px">Giãn dọc dy (m)<input id="mdy" type="number" min="0" step="0.05" value="1.00"></label>
-    <button id="applydy">Chia dọc</button>
-    <span class="tm" id="mcount">Đã chọn: 0 đèn</span>
-  </div>
-<div class="err" id="err"></div>
   <div class="knote"><div id="kdyn"></div>
   <details><summary>Cách chọn hệ số k (bấm để xem)</summary>
   <p>k là tỉ lệ quang thông đến được mặt cần chiếu: E = ΣΦ × k × MF / S. Chỉ số phòng RI = dài × rộng / [h × (dài + rộng)], với h là khoảng cách từ đèn đến mặt chiếu.</p>
@@ -171,7 +152,26 @@ input[type=checkbox],input[type=range]{-webkit-appearance:auto;appearance:auto;m
 <div class="main">
   <div>
     <div class="card stage">
-      <div class="bar noprint" style="margin-top:0"><button id="zin" title="Phóng to" aria-label="Phóng to">＋</button><button id="zout" title="Thu nhỏ" aria-label="Thu nhỏ">－</button><button id="zfit">Vừa khung</button><button id="zroom">Vùng tính toán</button><span id="zlabel" class="tm">100%</span></div>
+      <div class="bar noprint" style="margin-top:0"><button id="zin" title="Phóng to" aria-label="Phóng to">＋</button><button id="zout" title="Thu nhỏ" aria-label="Thu nhỏ">－</button><button id="zfit">Vừa khung</button><button id="zroom">Vùng tính toán</button><button id="zmode">Vẽ / sửa khu vực</button><span id="zlabel" class="tm">100%</span><label class="chk" style="width:auto;margin:0 0 0 auto;white-space:nowrap"><input type="checkbox" id="gsnap" checked> Gợi ý thẳng hàng (ruler)</label></div>
+      <div class="bar noprint" style="margin-top:8px">
+        <label>Số cột<input id="cols" type="number" min="1" max="20" value="3"></label>
+        <label>Số hàng<input id="rows" type="number" min="1" max="20" value="3"></label>
+        <button class="p" id="auto">Xếp đèn theo lưới</button>
+        <button id="clear">Xóa hết đèn</button><button id="undoDel" disabled>Hoàn tác xóa (0)</button><button id="renum">Đánh số lại đèn</button><button id="addbar">Thêm LED thanh/dây</button><button class="p" id="adv">Tư vấn vị trí đèn</button>
+      </div>
+      <div class="bar noprint" id="alignbar" style="margin-top:8px">
+        <button id="mmode">Chọn nhiều đèn</button>
+        <button id="mselall">Chọn tất cả</button>
+        <button id="mclr">Bỏ chọn</button>
+        <button id="alignx">Thẳng hàng ngang (cùng Y)</button>
+        <button id="aligny">Thẳng hàng dọc (cùng X)</button>
+        <label style="width:120px">Giãn ngang dx (m)<input id="mdx" type="number" min="0" step="0.05" value="1.00"></label>
+        <button id="applydx">Chia ngang</button>
+        <label style="width:120px">Giãn dọc dy (m)<input id="mdy" type="number" min="0" step="0.05" value="1.00"></label>
+        <button id="applydy">Chia dọc</button>
+        <span class="tm" id="mcount">Đã chọn: 0 đèn</span>
+      </div>
+      <div class="err" id="err"></div>
       <div id="cvwrap"><canvas id="cv" aria-label="Sơ đồ mặt bằng phòng và vị trí đèn"></canvas></div>
       <div class="legend"><span>0 lux</span><div class="lgbar" id="lgbar"><div class="lgtick" id="lgtick"></div></div><span id="lgmax">–</span></div>
       <div class="hover" id="hover">Di chuột trên sơ đồ để xem độ rọi tại từng điểm.</div>
@@ -257,6 +257,7 @@ input[type=checkbox],input[type=range]{-webkit-appearance:auto;appearance:auto;m
   <li>Mỗi đèn được mô hình hóa với cường độ sáng I(θ) = I₀·cosⁿθ, chọn n để cường độ còn 50% ở nửa góc chiếu; I₀ suy ra từ quang thông.</li>
   <li>Độ rọi tại điểm trên mặt chiếu: E = I(θ)·cosθ / d², cộng dồn các đèn rồi nhân hệ số bảo trì. Phần ánh sáng phản xạ từ tường và trần được cộng đều vào mọi điểm, bằng ΣΦ×k×MF/S trừ độ rọi trực tiếp trung bình; k chọn theo màu trần, màu tường và chỉ số phòng. Có thể chuyển sang “Chỉ ánh sáng trực tiếp” ở ô “Ánh sáng phản xạ”.</li>
   <li>Độ đồng đều U₀ = E<sub>min</sub> / E<sub>tb</sub>. Ngưỡng U₀ tối thiểu đặt ở ô “U₀ tối thiểu” (mặc định 0,6). Nút “Tư vấn vị trí đèn” tìm cách dời đèn, và thêm đèn nếu cần, để đạt ngưỡng này.</li>
+  <li>Với LED thanh/dây, khoảng cách đến trần (m) được dùng để tính đúng cao độ đèn: khi chiếu xuống hoặc chiếu ngang dùng h<sub>đèn</sub> = cao trần − cao mặt chiếu − cách trần; khi chiếu lên (hắt trần), ánh sáng chiếu lên trần ở khoảng cách bằng “cách trần” rồi phản xạ khuếch tán xuống mặt chiếu theo hệ số phản xạ màu trần.</li>
 </ul>
 </div>
 
@@ -272,32 +273,39 @@ var CEIL=[["Trắng",.8],["Kem, ngà",.7],["Xám rất nhạt, pastel",.6],["Xá
 var WALL=[["Trắng",.7],["Kem, vàng nhạt",.6],["Xám nhạt, pastel",.5],["Màu trung bình (be đậm, xanh, xám)",.35],["Màu tối, gỗ sẫm",.15]];
 function opts(a,d){return a.map(function(c,i){return '<option value="'+i+'"'+(i===d?' selected':'')+'>'+c[0]+' ('+Math.round(c[1]*100)+'%)</option>'}).join('')}
 fh+='<label>Màu trần<select id="cc">'+opts(CEIL,0)+'</select></label><label>Màu tường<select id="cw">'+opts(WALL,1)+'</select></label><label>Cách chọn k<select id="kmode"><option value="auto">Tự động theo màu</option><option value="manual">Nhập tay</option></select></label><label>Ánh sáng phản xạ<select id="refl"><option value="1">Cộng thêm (theo k)</option><option value="0">Chỉ ánh sáng trực tiếp</option></select></label>';
-fh+='<label>Loại đèn khi nhấp lên sơ đồ<select id="ptype"><option value="pt">Đèn tròn (spotlight, downlight)</option><option value="bar">LED thanh/dây</option><option value="panel">Đèn vuông / panel (600×600, 300×1200)</option></select></label><label>Lỗ khoét (mm)<input id="cut" type="number" value="90" min="30" step="5"></label><label>Dài (m)<input id="blen" type="number" value="1.2" min="0.1" step="0.1"></label><label>Quang thông (lm/m)<input id="bphi" type="number" value="800" min="10" step="10"></label><label>Góc chiếu (°)<input id="bbeta" type="number" value="120" min="1" max="179" step="1"></label><label>Hướng đặt LED thanh/dây<select id="bang"><option value="0">Nằm ngang (0°)</option><option value="90">Nằm dọc (90°)</option></select></label><label>Kích thước đèn vuông<select id="psize"><option value="600x600">600 × 600 mm</option><option value="300x1200">300 × 1200 mm</option><option value="300x300">300 × 300 mm</option><option value="600x1200">600 × 1200 mm</option></select></label><label>Quang thông (lm)<input id="pnphi" type="number" value="3200" min="100" step="100"></label><label>Góc chiếu (°)<input id="pnbeta" type="number" value="120" min="1" max="179" step="1"></label><label>Cách tô màu bản đồ<select id="cmode"><option value="abs">Cố định (khuyên dùng)</option><option value="rel">Tương đối</option></select></label>';
+fh+='<label>Loại đèn khi nhấp lên sơ đồ<select id="ptype"><option value="pt">Đèn tròn (spotlight, downlight)</option><option value="bar">LED thanh/dây</option><option value="panel">Đèn vuông / panel (600×600, 300×1200)</option></select></label><label>Lỗ khoét (mm)<input id="cut" type="number" value="90" min="30" step="5"></label><label>Dài (m)<input id="blen" type="number" value="1.2" min="0.1" step="0.1"></label><label>Quang thông (lm/m)<input id="bphi" type="number" value="800" min="10" step="10"></label><label>Góc chiếu (°)<input id="bbeta" type="number" value="120" min="1" max="179" step="1"></label><label>Hướng đặt LED thanh/dây<select id="bang"><option value="0">Nằm ngang (0°)</option><option value="90">Nằm dọc (90°)</option></select></label><label>Hướng chiếu LED thanh/dây<select id="bdir"><option value="down">Chiếu xuống</option><option value="up">Chiếu lên (hắt trần)</option><option value="side">Chiếu ngang</option></select></label><label>Cách trần (m)<input id="bdrop" type="number" value="0" min="0" step="0.05"></label><label>Kích thước đèn vuông<select id="psize"><option value="600x600">600 × 600 mm</option><option value="300x1200">300 × 1200 mm</option><option value="300x300">300 × 300 mm</option><option value="600x1200">600 × 1200 mm</option></select></label><label>Quang thông (lm)<input id="pnphi" type="number" value="3200" min="100" step="100"></label><label>Góc chiếu (°)<input id="pnbeta" type="number" value="120" min="1" max="179" step="1"></label><label>Cách tô màu bản đồ<select id="cmode"><option value="abs">Cố định (khuyên dùng)</option><option value="rel">Tương đối</option></select></label>';
 $('fields').innerHTML=fh;
-(function(){var f=$('fields');['ptype','cut','phi','beta','psize','pnphi','pnbeta','blen','bphi','bbeta','bang','cmode'].forEach(function(id){var l=$(id).parentNode;if(l&&f.appendChild)f.appendChild(l)})})();
+(function(){var f=$('fields');['ptype','cut','phi','beta','psize','pnphi','pnbeta','blen','bphi','bbeta','bang','bdir','bdrop','cmode'].forEach(function(id){var l=$(id).parentNode;if(l&&f.appendChild)f.appendChild(l)})})();
 function setLab(id,t){var l=$(id).parentNode;if(l&&l.firstChild)l.firstChild.nodeValue=t}
 function showLab(id,on){var l=$(id).parentNode;if(l&&l.style)l.style.display=on?'':'none'}
 function typeUI(){
-  var t=$('ptype').value,bar=t==='bar',pn=t==='panel',pt=!bar&&!pn;
-  [['cut',pt,'Lỗ khoét (mm)'],['phi',pt,'Quang thông (lm)'],['beta',pt,'Góc chiếu (°)'],['psize',pn,'Kích thước đèn vuông'],['pnphi',pn,'Quang thông (lm)'],['pnbeta',pn,'Góc chiếu (°)'],['blen',bar,'Dài (m)'],['bphi',bar,'Quang thông (lm/m)'],['bbeta',bar,'Góc chiếu (°)'],['bang',bar||pn,bar?'Hướng đặt LED thanh/dây':'Hướng đặt đèn vuông (cạnh dài nằm ngang / dọc)']].forEach(function(a){showLab(a[0],a[1]);setLab(a[0],a[2])});
-  $('thint').textContent=bar?'LED thanh/dây: nhập chiều dài (m) và quang thông trên mỗi mét (lm/m); tổng quang thông = dài × lm/m. “Hướng đặt” là chiều nằm của thanh trên mặt bằng: 0° là nằm ngang (song song cạnh dài của sơ đồ), 90° là nằm dọc. Muốn đặt xiên, nhập góc bất kỳ (ví dụ 45°) ở cột “Hướng °” trong bảng đèn.':(pn?'Đèn vuông / panel: chọn kích thước (600×600, 300×1200…), quang thông tổng (lm) và góc chiếu. Với đèn chữ nhật như 300×1200, “Hướng đặt” cho biết cạnh dài nằm ngang (0°) hay nằm dọc (90°); có thể nhập góc khác trong bảng đèn. Ánh sáng được tính như nguồn diện tích, không phải một điểm.':'Đèn tròn: “Lỗ khoét” là đường kính lỗ cắt trên trần, dùng để vẽ đúng kích thước đèn trên sơ đồ, không ảnh hưởng đến tính toán. Quang thông (lm) và góc chiếu áp dụng cho mọi đèn tròn đã có và đèn thêm mới; muốn chỉnh riêng từng đèn, hãy sửa trong bảng đèn.');
+  var t=$('ptype').value,bar=t==='bar',pn=t==='panel',pt=!bar&&!pn,bd=$('bdir').value;
+  [['cut',pt,'Lỗ khoét (mm)'],['phi',pt,'Quang thông (lm)'],['beta',pt,'Góc chiếu (°)'],['psize',pn,'Kích thước đèn vuông'],['pnphi',pn,'Quang thông (lm)'],['pnbeta',pn,'Góc chiếu (°)'],['blen',bar,'Dài (m)'],['bphi',bar,'Quang thông (lm/m)'],['bbeta',bar,'Góc chiếu (°)'],['bang',bar||pn,bar?'Hướng đặt LED thanh/dây':'Hướng đặt đèn vuông (cạnh dài nằm ngang / dọc)'],['bdir',bar,'Hướng chiếu LED thanh/dây'],['bdrop',bar,'Cách trần (m)']].forEach(function(a){showLab(a[0],a[1]);setLab(a[0],a[2])});
+  $('thint').textContent=bar?'LED thanh/dây: nhập chiều dài (m), quang thông mỗi mét (lm/m; tổng = dài × lm/m), khoảng cách từ thanh đến trần (m) và hướng chiếu. “Chiếu xuống” tính khoảng cách đến mặt chiếu h = cao trần − cao mặt chiếu − cách trần. “Chiếu lên (hắt trần)” tính ánh sáng phản xạ khuếch tán từ trần theo màu trần (cần cách trần ≥ 0,05 m). “Chiếu ngang” chiếu vuông góc với thân thanh (hướng đặt 0° chiếu về phía +y, 180° về −y, 90° về −x, 270° về +x; mũi tên trên sơ đồ chỉ hướng chiếu). '+(bd==='up'?'Đang chọn chiếu lên: nên đặt cách trần khoảng 0,15–0,40 m để ánh sáng tỏa đều trên trần.':(bd==='side'?'Đang chọn chiếu ngang: đổi cột “Hướng °” (cộng thêm 180°) trong bảng đèn để đảo chiều chiếu.':'Muốn đặt xiên, nhập góc bất kỳ (ví dụ 45°) ở cột “Hướng °” trong bảng đèn.')):(pn?'Đèn vuông / panel: chọn kích thước (600×600, 300×1200…), quang thông tổng (lm) và góc chiếu. Với đèn chữ nhật như 300×1200, “Hướng đặt” cho biết cạnh dài nằm ngang (0°) hay nằm dọc (90°); có thể nhập góc khác trong bảng đèn. Ánh sáng được tính như nguồn diện tích, không phải một điểm.':'Đèn tròn: “Lỗ khoét” là đường kính lỗ cắt trên trần, dùng để vẽ đúng kích thước đèn trên sơ đồ, không ảnh hưởng đến tính toán. Quang thông (lm) và góc chiếu áp dụng cho mọi đèn tròn đã có và đèn thêm mới; muốn chỉnh riêng từng đèn, hãy sửa trong bảng đèn.');
   $('chint').textContent=$('cmode').value==='rel'?'Cách tô màu bản đồ: “Tương đối” kéo thang màu theo điểm sáng nhất hiện có (đỏ = chỗ sáng nhất), chỉ để nhìn rõ chênh lệch trong từng phương án. Màu sẽ thay đổi khi thêm hoặc bớt đèn, nên không dùng để so sánh các phương án.':'Cách tô màu bản đồ: “Cố định” dùng một thang chung (xanh đậm = 0 lux, đỏ = từ 1,5 × độ rọi yêu cầu trở lên), nên thêm đèn chỉ làm bản đồ sáng thêm và so sánh được giữa các phương án.';
 }
-$('ptype').addEventListener('change',typeUI);$('cmode').addEventListener('change',typeUI);typeUI();
+$('ptype').addEventListener('change',typeUI);$('cmode').addEventListener('change',typeUI);$('bdir').addEventListener('change',function(){if(this.value==='up'&&!(parseFloat($('bdrop').value)>=0.05))$('bdrop').value='0.20';typeUI()});typeUI();
 
 var lamps=[],S=1,M=30,OX=30,OY=30,drag=null,P=null,OK=false,sel=-1,prop=null,off=document.createElement('canvas');
-var SEL=[],MM=false,MBOX=null,MDRAG=null;
+var SEL=[],MM=false,MBOX=null,MDRAG=null,GUIDE=null,bgCv=document.createElement('canvas'),bgCtx=bgCv.getContext('2d');
 var cv=$('cv'),ctx=cv.getContext('2d');
 function num(id){return parseFloat($(id).value)}
-function isValidLamp(l){
+function isValidLamp(l,h){
   if(!l||!(l.phi>0)||!(l.beta>=1&&l.beta<=179))return false;
-  if(l.type==='bar'&&!(l.len>0))return false;
+  if(l.type==='bar'){
+    if(!(l.len>0))return false;
+    var dr=barDrop(l),di=barDir(l);
+    if(l.drop!==undefined&&!(isFinite(l.drop)&&l.drop>=0))return false;
+    if(di==='up'&&dr<0.05)return false;
+    if(h!==undefined&&dr>=h-0.05)return false;
+  }
   if(l.type==='panel'&&(!(l.pw>0)||!(l.ph>0)))return false;
   if(!l.type&&l.cut!==undefined&&!(l.cut>0))return false;
   return true;
 }
 function markBadLampInputs(){
   var ins=$('lamps').querySelectorAll('input[data-i]');
+  var hVal=num('H')-num('hp');
   for(var q=0;q<ins.length;q++){
     var inp=ins[q],l=lamps[+inp.dataset.i],a=inp.dataset.a,bad=false;
     if(l){
@@ -306,6 +314,7 @@ function markBadLampInputs(){
       else if(a==='phi'&&!(v>0))bad=true;
       else if(a==='beta'&&!(v>=1&&v<=179))bad=true;
       else if(a==='len'&&!(v>0))bad=true;
+      else if(a==='drop'&&(v<0||(barDir(l)==='up'&&v<0.05)||(isFinite(hVal)&&hVal>=0.2&&v>=hVal-0.05)))bad=true;
       else if(a==='cut'&&!(v>0))bad=true;
       else if((a==='pw'||a==='ph')&&!(v>0))bad=true;
     }
@@ -321,12 +330,16 @@ function readP(){
   else if(!(p.phi>0&&p.mf>0&&p.k>0&&p.target>=0))e='Quang thông và các hệ số phải là số dương.';
   else if(!(p.u0min>=0&&p.u0min<=1))e='U₀ tối thiểu phải từ 0 đến 1.';
   else{
+    var hRoom=p.H-p.hp;
     for(var q=0;q<lamps.length;q++){
       var l=lamps[q];
-      if(!isValidLamp(l)){
+      if(!isValidLamp(l,hRoom)){
         if(!(l.phi>0))e='Đèn '+(q+1)+': quang thông phải lớn hơn 0.';
         else if(!(l.beta>=1&&l.beta<=179))e='Đèn '+(q+1)+': góc chiếu phải từ 1° đến 179°.';
         else if(l.type==='bar'&&!(l.len>0))e='Đèn '+(q+1)+': chiều dài LED thanh/dây phải lớn hơn 0.';
+        else if(l.type==='bar'&&l.drop!==undefined&&!(isFinite(l.drop)&&l.drop>=0))e='Đèn '+(q+1)+': khoảng cách từ LED thanh/dây đến trần không được âm.';
+        else if(l.type==='bar'&&barDir(l)==='up'&&barDrop(l)<0.05)e='Đèn '+(q+1)+': LED thanh/dây chiếu lên cần cách trần ít nhất 0,05 m.';
+        else if(l.type==='bar'&&barDrop(l)>=hRoom-0.05)e='Đèn '+(q+1)+': khoảng cách đến trần làm đèn quá sát hoặc thấp hơn mặt chiếu (cần nhỏ hơn '+fmt(hRoom-0.05,2)+' m).';
         else if(l.type==='panel'&&(!(l.pw>0)||!(l.ph>0)))e='Đèn '+(q+1)+': kích thước đèn vuông phải lớn hơn 0.';
         else e='Đèn '+(q+1)+': lỗ khoét phải lớn hơn 0.';
         break;
@@ -336,7 +349,32 @@ function readP(){
   $('err').textContent=e;markBadLampInputs();OK=!e;p.h=p.H-p.hp;return p;
 }
 function prep(l,h){var half=l.beta*Math.PI/360;l.n=Math.log(.5)/Math.log(Math.cos(half));l.D=2*h*Math.tan(half);
-  if(l.type==='bar'){l.ns=Math.max(3,Math.min(60,Math.ceil(l.len/.1)));l.I0=l.phi*l.len/l.ns*(l.n+1)/(2*Math.PI)}
+  if(l.type==='bar'){
+    var dir=barDir(l),drop=barDrop(l);l.dir=dir;l.drop=drop;
+    l.ns=Math.max(3,Math.min(60,Math.ceil(l.len/.1)));l.I0=l.phi*l.len/l.ns*(l.n+1)/(2*Math.PI);
+    var hEff=dir==='up'?Math.max(0.05,drop):Math.max(0.05,h-drop);
+    l.hEff=hEff;l.D=2*hEff*Math.tan(half);
+    if(dir==='up'){
+      var rc=rho()[0],pL=(P&&P.L>0)?P.L:(num('L')||5),pW=(P&&P.W>0)?P.W:(num('W')||4);
+      var a0=(l.ang||0)*Math.PI/180,ca0=Math.cos(a0),sa0=Math.sin(a0);
+      var hx0=Math.abs(ca0)*l.len/2,hy0=Math.abs(sa0)*l.len/2;
+      var spread=Math.min(Math.max(pL,pW),Math.max(0.6,2.5*hEff*Math.min(Math.tan(half),3)));
+      var x0=Math.max(0,l.x-hx0-spread),x1=Math.min(pL,l.x+hx0+spread);
+      var y0=Math.max(0,l.y-hy0-spread),y1=Math.min(pW,l.y+hy0+spread);
+      var wB=x1-x0,hB=y1-y0;l.cp=[];
+      if(wB>0.01&&hB>0.01&&rc>0){
+        var step=Math.max(0.15,Math.max(wB,hB)/8);
+        var nx=Math.max(1,Math.min(10,Math.ceil(wB/step))),ny=Math.max(1,Math.min(10,Math.ceil(hB/step)));
+        var dA=(wB/nx)*(hB/ny),hc2=hEff*hEff,fluxTot=l.phi*l.len,raw=[],rawF=0,jj,ii,si;
+        for(jj=0;jj<ny;jj++){var cy=y0+(jj+.5)*hB/ny;
+          for(ii=0;ii<nx;ii++){var cx=x0+(ii+.5)*wB/nx,ec=0;
+            for(si=0;si<l.ns;si++){var tt=((si+.5)/l.ns-.5)*l.len,ddx=cx-(l.x+tt*ca0),ddy=cy-(l.y+tt*sa0),dd2=ddx*ddx+ddy*ddy+hc2,cc=hEff/Math.sqrt(dd2);ec+=l.I0*Math.pow(cc,l.n+1)/dd2}
+            var pf=ec*dA;if(pf>1e-6){raw.push([cx-l.x,cy-l.y,pf]);rawF+=pf}}}
+        var ns0=rawF>fluxTot?fluxTot/rawF:1;
+        for(var k0=0;k0<raw.length;k0++)l.cp.push([raw[k0][0],raw[k0][1],raw[k0][2]*ns0*rc/Math.PI]);
+      }
+    }else l.cp=null;
+  }
   else if(l.type==='panel'){var w=Math.max(l.pw||600,l.ph||600)/1000,hh=Math.min(l.pw||600,l.ph||600)/1000,nx=Math.max(1,Math.min(6,Math.ceil(w/.3))),ny=Math.max(1,Math.min(6,Math.ceil(hh/.3))),a=(l.ang||0)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),i,j;l.sub=[];
     for(i=0;i<nx;i++)for(j=0;j<ny;j++){var ux=((i+.5)/nx-.5)*w,uy=((j+.5)/ny-.5)*hh;l.sub.push([ux*ca-uy*sa,ux*sa+uy*ca])}
     l.I0=l.phi/(nx*ny)*(l.n+1)/(2*Math.PI)}
@@ -345,8 +383,16 @@ function fixE(l,px,py,cx,cy){
   var hh=P.h*P.h,dx,dy,d2,c,q,s=0;
   if(l.type==='panel'){for(q=0;q<l.sub.length;q++){dx=px-(cx+l.sub[q][0]);dy=py-(cy+l.sub[q][1]);d2=dx*dx+dy*dy+hh;c=P.h/Math.sqrt(d2);s+=l.I0*Math.pow(c,l.n+1)/d2}return s}
   if(l.type!=='bar'){dx=px-cx;dy=py-cy;d2=dx*dx+dy*dy+hh;c=P.h/Math.sqrt(d2);return l.I0*Math.pow(c,l.n+1)/d2}
-  var m=l.ns,a=(l.ang||0)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
-  for(var i=0;i<m;i++){var t=((i+.5)/m-.5)*l.len;dx=px-(cx+t*ca);dy=py-(cy+t*sa);d2=dx*dx+dy*dy+hh;c=P.h/Math.sqrt(d2);s+=l.I0*Math.pow(c,l.n+1)/d2}
+  var dir=barDir(l);
+  if(dir==='up'&&l.cp){
+    for(q=0;q<l.cp.length;q++){dx=px-(cx+l.cp[q][0]);dy=py-(cy+l.cp[q][1]);d2=dx*dx+dy*dy+hh;s+=l.cp[q][2]*hh/(d2*d2)}
+    return s}
+  var m=l.ns,a=(l.ang||0)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),hL=Math.max(0.05,P.h-barDrop(l)),hhL=hL*hL;
+  if(dir==='side'){
+    var ex=-sa,ey=ca;
+    for(var is=0;is<m;is++){var ts=((is+.5)/m-.5)*l.len;dx=px-(cx+ts*ca);dy=py-(cy+ts*sa);var dot=dx*ex+dy*ey;if(dot<=0)continue;d2=dx*dx+dy*dy+hhL;var d0=Math.sqrt(d2);s+=l.I0*Math.pow(dot/d0,l.n)*(hL/d0)/d2}
+    return s}
+  for(var i=0;i<m;i++){var t=((i+.5)/m-.5)*l.len;dx=px-(cx+t*ca);dy=py-(cy+t*sa);d2=dx*dx+dy*dy+hhL;c=hL/Math.sqrt(d2);s+=l.I0*Math.pow(c,l.n+1)/d2}
   return s}
 function setup(p){buildWZ();lamps.forEach(function(l){prep(l,p.h);l._z=WZ.length?zoneIdAt(l.x,l.y):-1})}
 function Eat(x,y){var s=0,i,l,e,wo=WZ.length>0,pz=wo?zoneIdAt(x,y):-1;
@@ -387,7 +433,7 @@ function update(keep){ensureAllZonesNormalized();syncZoneWallUI();updateUndoUI()
     var e=lamps.length?Eat((i+.5)*P.L/nx,(j+.5)*P.W/ny):0;vals[j*nx+i]=e;
     sum+=e;
   }
-  var tf0=fluxSum(lamps),refl=$('refl').value==='1'&&lamps.length>0,dsum=sum,amb=null;
+  var tf0=effFluxSum(lamps),refl=$('refl').value==='1'&&lamps.length>0,dsum=sum,amb=null;
   AMBZ=false;WR=0;ZAVG={};
   IND=refl?Math.max(0,tf0*P.k*P.mf/(P.L*P.W)-dsum/(nx*ny)):0;
   if(refl&&WZ.length){
@@ -421,11 +467,12 @@ function update(keep){ensureAllZonesNormalized();syncZoneWallUI();updateUndoUI()
   drawZones();drawLamps();
   if(MBOX){var bx=Math.min(MBOX.x0,MBOX.x1),by=Math.min(MBOX.y0,MBOX.y1);ctx.save();ctx.setLineDash([5,3]);ctx.lineWidth=1.5;ctx.strokeStyle='#0f5c8c';ctx.fillStyle='rgba(15,92,140,0.12)';ctx.fillRect(OX+bx*S,OY+by*S,Math.abs(MBOX.x1-MBOX.x0)*S,Math.abs(MBOX.y1-MBOX.y0)*S);ctx.strokeRect(OX+bx*S,OY+by*S,Math.abs(MBOX.x1-MBOX.x0)*S,Math.abs(MBOX.y1-MBOX.y0)*S);ctx.restore()}
   if(prop&&prop.ls){(prop.show||prop.ls).forEach(function(q){var px=OX+q.x*S,py=OY+q.y*S;ctx.setLineDash([]);if(q.from!==null){var o=lamps[q.from],ox=OX+o.x*S,oy=OY+o.y*S;ctx.strokeStyle='#39ff88';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(px,py);ctx.stroke()}ctx.beginPath();ctx.arc(px,py,8,0,7);ctx.lineWidth=2.5;ctx.strokeStyle='#39ff88';ctx.stroke();ctx.fillStyle='#39ff88';ctx.beginPath();ctx.arc(px,py,2.5,0,7);ctx.fill()})}
+  if(!PRINT){bgCv.width=cv.width;bgCv.height=cv.height;bgCtx.clearRect(0,0,bgCv.width,bgCv.height);bgCtx.drawImage(cv,0,0);if(GUIDE)drawGuide()}
   $('lgbar').style.background='linear-gradient(90deg,'+STOPS.map(function(s){return 'rgb('+s[1].join(',')+') '+s[0]*100+'%'}).join(',')+')';
   $('lgmax').textContent=fmt(scale,0)+' lux';$('lgtick').style.left=Math.min(100,cmap(P.target)*100)+'%';
   $('lgbar').title='Vạch đen: độ rọi yêu cầu';
 
-  var N=lamps.length,u0=avg>0?mn/avg:0,pct=ok/(nx*ny)*100,tf=fluxSum(lamps),lum=tf*P.k*P.mf/(P.L*P.W),ds=lamps.map(function(l){return l.D}),dr=N?(Math.min.apply(null,ds)===Math.max.apply(null,ds)?fmt(ds[0],2):fmt(Math.min.apply(null,ds),2)+'–'+fmt(Math.max.apply(null,ds),2))+' m':'–';
+  var N=lamps.length,u0=avg>0?mn/avg:0,pct=ok/(nx*ny)*100,tf=fluxSum(lamps),tfe=effFluxSum(lamps),lum=tfe*P.k*P.mf/(P.L*P.W),ds=lamps.map(function(l){return l.D}),dr=N?(Math.min.apply(null,ds)===Math.max.apply(null,ds)?fmt(ds[0],2):fmt(Math.min.apply(null,ds),2)+'–'+fmt(Math.max.apply(null,ds),2))+' m':'–';
   var st=[[fmt(N,0),'Số đèn'],[fmt(tf,0)+' lm','Tổng quang thông'],[fmt(avg,0)+' lux','Độ rọi trung bình'],[fmt(u0,2),'Độ đồng đều U₀'],
           [fmt(N?mn:0,0)+' lux','Độ rọi nhỏ nhất'],[fmt(mx,0)+' lux','Độ rọi lớn nhất'],[fmt(pct,0)+'%','Diện tích đạt yêu cầu'],[dr,'Đường kính vùng sáng']];
   $('stats').innerHTML=st.map(function(s){return '<div class="st"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
@@ -435,16 +482,18 @@ function update(keep){ensureAllZonesNormalized();syncZoneWallUI();updateUndoUI()
   else if(avg>=P.target){cls='bad';msg='Đủ độ rọi nhưng chưa đều<small>Vùng tối nằm giữa các đèn hoặc sát tường: bấm “Tư vấn vị trí đèn” để được đề xuất bố trí lại (U₀ hiện '+fmt(u0,2)+', yêu cầu '+fmt(P.u0min,2)+').</small>'}
   else{cls='bad';msg='Thiếu sáng<small>Còn thiếu khoảng '+fmt(P.target-avg,0)+' lux so với yêu cầu: thêm đèn hoặc dùng đèn quang thông lớn hơn.</small>'}
   v.className='verdict '+cls;v.innerHTML=msg;LAST={avg:avg,mn:N?mn:0,mx:mx,u0:u0,pct:pct,N:N,tf:tf,lum:lum,scale:scale};renderGrid(scale);updateZones();
-  $('ref').textContent='Đối chiếu công thức quang thông (ΣΦ×k×MF/S): '+fmt(lum,0)+' lux'+(IND>0?'. Ánh sáng phản xạ cộng thêm vào mọi điểm: '+fmt(IND,0)+' lux.':'. Đang chỉ tính ánh sáng trực tiếp nên con số thường thấp hơn.');
+  var hasUp=lamps.some(function(l){return isBar(l)&&barDir(l)==='up'});
+  $('ref').textContent='Đối chiếu công thức quang thông (ΣΦ×k×MF/S): '+fmt(lum,0)+' lux'+(hasUp?' (đã nhân hệ số phản xạ trần '+Math.round(rho()[0]*100)+'% cho LED chiếu lên)':'')+(IND>0?'. Ánh sáng phản xạ cộng thêm vào mọi điểm: '+fmt(IND,0)+' lux.':'. Đang chỉ tính ánh sáng trực tiếp nên con số thường thấp hơn.');
 }
 function renderList(){
-  var h='<table><tr><th>#</th><th>Loại</th><th>x (m)</th><th>y (m)</th><th>Φ (lm; thanh/dây: lm/m)</th><th>Góc °</th><th>Dài (m) / Lỗ khoét (mm)</th><th>Rộng × Cao (mm)</th><th>Hướng °</th><th>Cách trái</th><th>Cách phải</th><th>Cách trên</th><th>Cách dưới</th><th>E dưới đèn (lux)</th><th>% quang thông vào phòng</th><th></th></tr>';
-  lamps.forEach(function(l,i){var bar=isBar(l),pn=isPanel(l),act=(i===sel||isSel(i));
+  var h='<table><tr><th>#</th><th>Loại</th><th>x (m)</th><th>y (m)</th><th>Φ (lm; thanh/dây: lm/m)</th><th>Góc °</th><th>Dài (m) / Lỗ khoét (mm)</th><th>Rộng × Cao (mm)</th><th>Hướng °</th><th>Hướng chiếu</th><th>Cách trần (m)</th><th>Cách trái</th><th>Cách phải</th><th>Cách trên</th><th>Cách dưới</th><th>E dưới đèn (lux)</th><th>% quang thông vào phòng</th><th></th></tr>';
+  lamps.forEach(function(l,i){var bar=isBar(l),pn=isPanel(l),act=(i===sel||isSel(i)),bd=bar?barDir(l):'down';
     h+='<tr data-r="'+i+'"'+(act?' class="sel"':'')+'><td>'+(i+1)+'</td><td><select data-i="'+i+'" data-a="type"><option value="pt"'+(bar||pn?'':' selected')+'>Tròn</option><option value="bar"'+(bar?' selected':'')+'>LED thanh/dây</option><option value="panel"'+(pn?' selected':'')+'>Vuông / panel</option></select></td>'
     +[['x',.05,2],['y',.05,2],['phi',10,0],['beta',1,0]].map(function(a){return '<td><input data-i="'+i+'" data-a="'+a[0]+'" type="number" step="'+a[1]+'" value="'+l[a[0]].toFixed(a[2])+'" aria-label="'+a[0]+' đèn '+(i+1)+'"></td>'}).join('')
     +(bar?'<td><input data-i="'+i+'" data-a="len" type="number" step="0.1" value="'+l.len.toFixed(2)+'" aria-label="dài đèn '+(i+1)+'"></td>':(pn?'<td>–</td>':'<td><input data-i="'+i+'" data-a="cut" type="number" step="5" value="'+(l.cut||90).toFixed(0)+'" aria-label="lỗ khoét đèn '+(i+1)+'"></td>'))
     +(pn?'<td style="white-space:nowrap"><input data-i="'+i+'" data-a="pw" type="number" step="50" value="'+(l.pw||600).toFixed(0)+'" style="width:66px" aria-label="rộng đèn '+(i+1)+'"> × <input data-i="'+i+'" data-a="ph" type="number" step="50" value="'+(l.ph||600).toFixed(0)+'" style="width:66px" aria-label="cao đèn '+(i+1)+'"></td>':'<td>–</td>')
     +((bar||pn)?'<td><input data-i="'+i+'" data-a="ang" type="number" step="5" value="'+(l.ang||0).toFixed(0)+'" aria-label="hướng đèn '+(i+1)+'"></td>':'<td>–</td>')
+    +(bar?'<td><select data-i="'+i+'" data-a="dir" aria-label="hướng chiếu đèn '+(i+1)+'"><option value="down"'+(bd==='down'?' selected':'')+'>Chiếu xuống</option><option value="up"'+(bd==='up'?' selected':'')+'>Chiếu lên</option><option value="side"'+(bd==='side'?' selected':'')+'>Chiếu ngang</option></select></td><td><input data-i="'+i+'" data-a="drop" type="number" min="0" step="0.05" value="'+barDrop(l).toFixed(2)+'" aria-label="cách trần đèn '+(i+1)+'"></td>':'<td>–</td><td>–</td>')
     +'<td class="dd"></td><td class="dd"></td><td class="dd"></td><td class="dd"></td><td class="de"></td><td class="de"></td><td><button data-del="'+i+'" aria-label="Xóa đèn '+(i+1)+'">Xóa</button></td></tr>'});
   $('lamps').innerHTML=lamps.length?h+'</table>':'<p class="hint">Chưa có đèn nào.</p>';
   markBadLampInputs();
@@ -456,7 +505,7 @@ function syncList(attrs){
     if(attrs&&attrs.indexOf(a)<0)continue;
     if(document.activeElement===inp)continue;
     var l=lamps[+inp.dataset.i];
-    if(l&&l[a]!==undefined&&isFinite(l[a]))inp.value=l[a].toFixed(/^(x|y|len)$/.test(a)?2:0);
+    if(l&&l[a]!==undefined&&isFinite(l[a]))inp.value=l[a].toFixed(/^(x|y|len|drop)$/.test(a)?2:0);
   }
 }
 function isSel(i){return SEL.indexOf(i)>=0}
@@ -477,7 +526,9 @@ function clearSelAfterDelete(){
 }
 $('lamps').addEventListener('input',function(e){
   var t=e.target;if(t.dataset.i===undefined)return;
-  var i=+t.dataset.i,a=t.dataset.a,v=parseFloat(t.value);
+  var a=t.dataset.a;
+  if(t.tagName==='SELECT'||a==='type'||a==='dir')return;
+  var i=+t.dataset.i,v=parseFloat(t.value);
   if(!lamps[i])return;
   sel=i;if(!isSel(i))SEL=[i];updateSelUI();
   if(isNaN(v)){
@@ -488,6 +539,20 @@ $('lamps').addEventListener('input',function(e){
   }
   lamps[i][a]=v;
   update();
+});
+$('lamps').addEventListener('change',function(e){
+  var t=e.target;if(t.dataset.i===undefined)return;
+  var i=+t.dataset.i,a=t.dataset.a;
+  if(!lamps[i])return;
+  if(a==='type'){
+    sel=i;if(!isSel(i))SEL=[i];updateSelUI();
+    changeType(lamps[i],t.value);renderList();update();
+  }else if(a==='dir'){
+    sel=i;if(!isSel(i))SEL=[i];updateSelUI();
+    lamps[i].dir=(t.value==='up'||t.value==='side')?t.value:'down';
+    if(lamps[i].dir==='up'&&!(barDrop(lamps[i])>=0.05))lamps[i].drop=0.2;
+    renderList();update();
+  }
 });
 $('lamps').addEventListener('blur',function(e){
   var t=e.target;if(t.dataset&&t.dataset.i!==undefined)syncList();
@@ -522,6 +587,97 @@ function hit(px,py){for(var i=lamps.length-1;i>=0;i--){var l=lamps[i],cx=OX+l.x*
   else d=(cx-px)*(cx-px)+(cy-py)*(cy-py);
   var rr=isPanel(l)?Math.max(14,Math.hypot(l.pw||600,l.ph||600)/2000*S):14;if(d<=rr*rr)return i}return -1}
 function snap(v){return Math.round(v/.05)*.05}
+function alignSnap(x,y,excl){
+  var on=$('gsnap')&&$('gsnap').checked,sx=snap(x),sy=snap(y),xHit=false,yHit=false,xRefs=[],yRefs=[];
+  if(on&&P&&lamps.length){
+    var tol=Math.min(0.25,Math.max(0.05,10/Math.max(S,1))),bx=tol+1e-9,by=tol+1e-9,rx=null,ry=null;
+    lamps.forEach(function(l,k){
+      if(k===excl)return;
+      var dx=Math.abs(x-l.x),dy=Math.abs(y-l.y);
+      if(dx<bx){bx=dx;rx=l.x}
+      if(dy<by){by=dy;ry=l.y}
+    });
+    if(rx!==null){sx=rx;xHit=true;lamps.forEach(function(l,k){if(k!==excl&&Math.abs(l.x-rx)<=0.005)xRefs.push(k)})}
+    if(ry!==null){sy=ry;yHit=true;lamps.forEach(function(l,k){if(k!==excl&&Math.abs(l.y-ry)<=0.005)yRefs.push(k)})}
+  }
+  if(P){sx=Math.max(0,Math.min(P.L,sx));sy=Math.max(0,Math.min(P.W,sy))}
+  return {x:sx,y:sy,xHit:xHit,yHit:yHit,xRefs:xRefs,yRefs:yRefs};
+}
+function restoreBg(){
+  if(bgCv.width>0&&bgCv.width===cv.width&&bgCv.height===cv.height){
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(bgCv,0,0);ctx.restore();
+  }
+}
+function drawPill(txt,cx,cy,bg,fg){
+  ctx.save();ctx.font='bold 11px Segoe UI,Arial,sans-serif';
+  var tw=ctx.measureText(txt).width,pw=tw+10,ph=18,cw=parseFloat(cv.style.width)||cv.width,ch=parseFloat(cv.style.height)||cv.height;
+  var rx=Math.max(2,Math.min(cw-pw-2,cx-pw/2)),ry=Math.max(2,Math.min(ch-ph-2,cy-ph/2));
+  ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(rx,ry,pw,ph,4):ctx.rect(rx,ry,pw,ph);ctx.fill();
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,rx+pw/2,ry+ph/2+0.5);
+  ctx.restore();
+}
+function drawGuide(){
+  if(!GUIDE||!P||PRINT)return;
+  var g=GUIDE,px=OX+g.x*S,py=OY+g.y*S,colG='#ff2d95',colW='rgba(255,255,255,0.92)';
+  ctx.save();
+  // Highlight aligned reference lamps
+  var seen={};
+  function ringRef(idx){
+    if(seen[idx]||!lamps[idx])return;seen[idx]=1;
+    var rl=lamps[idx],rx=OX+rl.x*S,ry=OY+rl.y*S;
+    ctx.setLineDash([]);ctx.beginPath();ctx.arc(rx,ry,isBar(rl)?9:13,0,7);
+    ctx.strokeStyle=colW;ctx.lineWidth=4;ctx.stroke();
+    ctx.strokeStyle=colG;ctx.lineWidth=2;ctx.stroke();
+  }
+  if(g.xHit)g.xRefs.forEach(ringRef);
+  if(g.yHit)g.yRefs.forEach(ringRef);
+  // Full-span ruler dashed lines
+  function dashLine(x1,y1,x2,y2){
+    ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
+    ctx.strokeStyle=colW;ctx.lineWidth=3;ctx.stroke();
+    ctx.strokeStyle=colG;ctx.lineWidth=1.5;ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  if(g.xHit){
+    dashLine(px,OY,px,OY+P.W*S);
+    // Ruler tick + badge at top edge
+    ctx.beginPath();ctx.moveTo(px,OY-5);ctx.lineTo(px,OY+5);ctx.strokeStyle=colG;ctx.lineWidth=2;ctx.stroke();
+    drawPill('x = '+fmt(g.x,2)+' m',px,OY-14,colG,'#fff');
+    // Dimension ruler to nearest aligned lamp on same X
+    var nxRef=-1,ndY=1e9;
+    g.xRefs.forEach(function(k){var d=Math.abs(lamps[k].y-g.y);if(d<ndY){ndY=d;nxRef=k}});
+    if(nxRef>=0&&ndY>=0.01){
+      var ry0=OY+lamps[nxRef].y*S,midY=(ry0+py)/2;
+      ctx.beginPath();ctx.moveTo(px,ry0);ctx.lineTo(px,py);ctx.strokeStyle=colW;ctx.lineWidth=4;ctx.stroke();
+      ctx.strokeStyle=colG;ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(px-6,ry0);ctx.lineTo(px+6,ry0);ctx.moveTo(px-6,py);ctx.lineTo(px+6,py);ctx.stroke();
+      drawPill('Δy = '+fmt(ndY,2)+' m',px+42,midY,'#1d2430','#fff');
+    }
+  }
+  if(g.yHit){
+    dashLine(OX,py,OX+P.L*S,py);
+    // Ruler tick + badge at left edge
+    ctx.beginPath();ctx.moveTo(OX-5,py);ctx.lineTo(OX+5,py);ctx.strokeStyle=colG;ctx.lineWidth=2;ctx.stroke();
+    drawPill('y = '+fmt(g.y,2)+' m',OX>=74?OX-38:OX+40,py,colG,'#fff');
+    // Dimension ruler to nearest aligned lamp on same Y
+    var nyRef=-1,ndX=1e9;
+    g.yRefs.forEach(function(k){var d=Math.abs(lamps[k].x-g.x);if(d<ndX){ndX=d;nyRef=k}});
+    if(nyRef>=0&&ndX>=0.01){
+      var rx0=OX+lamps[nyRef].x*S,midX=(rx0+px)/2;
+      ctx.beginPath();ctx.moveTo(rx0,py);ctx.lineTo(px,py);ctx.strokeStyle=colW;ctx.lineWidth=4;ctx.stroke();
+      ctx.strokeStyle=colG;ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(rx0,py-6);ctx.lineTo(rx0,py+6);ctx.moveTo(px,py-6);ctx.lineTo(px,py+6);ctx.stroke();
+      drawPill('Δx = '+fmt(ndX,2)+' m',midX,py-16,'#1d2430','#fff');
+    }
+  }
+  // Ghost lamp crosshair when hovering to add
+  if(g.isAdd&&(g.xHit||g.yHit)){
+    ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(px,py,8,0,7);ctx.strokeStyle=colW;ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle=colG;ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(px-11,py);ctx.lineTo(px+11,py);ctx.moveTo(px,py-11);ctx.lineTo(px,py+11);ctx.strokeStyle=colG;ctx.lineWidth=1.2;ctx.stroke();
+  }
+  ctx.restore();
+}
+if($('gsnap'))$('gsnap').addEventListener('change',function(){if(!this.checked){GUIDE=null;restoreBg()}});
 function zhandles(z){var x=OX+z.x*S,y=OY+z.y*S,w=z.w*S,h=z.h*S;return [['nw',x,y],['n',x+w/2,y],['ne',x+w,y],['e',x+w,y+h/2],['se',x+w,y+h],['s',x+w/2,y+h],['sw',x,y+h],['w',x,y+h/2]]}
 function zhit(p){
   var i;
@@ -555,8 +711,8 @@ cv.addEventListener('pointerdown',function(e){
       cv.setPointerCapture(e.pointerId);update(true);return;
     }
   }
-  if(i<0){if(x<0||y<0||x>P.L||y>P.W)return;lamps.push(newLamp(snap(x),snap(y)));i=lamps.length-1;renderList();update()}
-  SEL=[i];sel=i;updateSelUI();drag=i;if(OK)update(true);cv.setPointerCapture(e.pointerId);
+  if(i<0){if(x<0||y<0||x>P.L||y>P.W)return;var gs=alignSnap(x,y,-1);lamps.push(newLamp(gs.x,gs.y));i=lamps.length-1;GUIDE=null;renderList();update()}
+  SEL=[i];sel=i;updateSelUI();drag=i;GUIDE=null;if(OK)update(true);cv.setPointerCapture(e.pointerId);
 });
 cv.addEventListener('pointermove',function(e){
   if(!OK)return;var p=pos(e),x=(p[0]-OX)/S,y=(p[1]-OY)/S;
@@ -574,16 +730,34 @@ cv.addEventListener('pointermove',function(e){
     });
     syncList(['x','y']);update();return;
   }
-  if(drag!==null){lamps[drag].x=Math.max(0,Math.min(P.L,snap(x)));lamps[drag].y=Math.max(0,Math.min(P.W,snap(y)));syncList(['x','y']);update();return}
-  if(ZM){var hz=zhit(p);cv.style.cursor=hz?(hz.mode==='move'?'move':(CUR[hz.h]||'pointer')):'copy'}
-  else if(MM){cv.style.cursor=hit(p[0],p[1])>=0?'move':'crosshair'}
-  var hv=$('hover');
-  if(x>=0&&y>=0&&x<=P.L&&y<=P.W&&lamps.length)hv.textContent='Điểm ('+fmt(x,2)+' ; '+fmt(y,2)+') m: '+fmt(Eat(x,y)+Eind(x,y),0)+' lux';
-  else hv.textContent='Di chuột trên sơ đồ để xem độ rọi tại từng điểm.';
+  if(drag!==null){
+    var gs=alignSnap(x,y,drag);
+    lamps[drag].x=gs.x;lamps[drag].y=gs.y;
+    GUIDE=(gs.xHit||gs.yHit)?{x:gs.x,y:gs.y,xHit:gs.xHit,yHit:gs.yHit,xRefs:gs.xRefs,yRefs:gs.yRefs,isAdd:false}:null;
+    syncList(['x','y']);update();return;
+  }
+  if(ZM){var hz=zhit(p);cv.style.cursor=hz?(hz.mode==='move'?'move':(CUR[hz.h]||'pointer')):'copy';if(GUIDE){GUIDE=null;restoreBg()}}
+  else if(MM){cv.style.cursor=hit(p[0],p[1])>=0?'move':'crosshair';if(GUIDE){GUIDE=null;restoreBg()}}
+  var hv=$('hover'),inRoom=x>=0&&y>=0&&x<=P.L&&y<=P.W;
+  if(!ZM&&!MM&&inRoom&&lamps.length&&hit(p[0],p[1])<0){
+    var ga=alignSnap(x,y,-1),hadG=!!GUIDE;
+    GUIDE=(ga.xHit||ga.yHit)?{x:ga.x,y:ga.y,xHit:ga.xHit,yHit:ga.yHit,xRefs:ga.xRefs,yRefs:ga.yRefs,isAdd:true}:null;
+    if(hadG||GUIDE)restoreBg();if(GUIDE)drawGuide();
+    var parts=[];
+    if(ga.xHit)parts.push('Thẳng dọc #'+ga.xRefs.map(function(k){return k+1}).join(', #')+' (x='+fmt(ga.x,2)+' m)');
+    if(ga.yHit)parts.push('Thẳng ngang #'+ga.yRefs.map(function(k){return k+1}).join(', #')+' (y='+fmt(ga.y,2)+' m)');
+    hv.textContent='Điểm ('+fmt(ga.x,2)+' ; '+fmt(ga.y,2)+') m'+(parts.length?' — '+parts.join(' • '):'')+': '+fmt(Eat(ga.x,ga.y)+Eind(ga.x,ga.y),0)+' lux';
+  }else{
+    if(GUIDE){GUIDE=null;restoreBg()}
+    if(inRoom&&lamps.length)hv.textContent='Điểm ('+fmt(x,2)+' ; '+fmt(y,2)+') m: '+fmt(Eat(x,y)+Eind(x,y),0)+' lux';
+    else hv.textContent='Di chuột trên sơ đồ để xem độ rọi tại từng điểm.';
+  }
 });
 function zEnd(){if(ZE){ZE=null;renderZoneList();return}if(!ZD)return;var z=ZD,x0=Math.min(z.x0,z.x1),y0=Math.min(z.y0,z.y1),w=Math.abs(z.x1-z.x0),h=Math.abs(z.y1-z.y0);ZD=null;if(w>=.3&&h>=.3){addZone(snap(x0),snap(y0),Math.round(w*20)/20,Math.round(h*20)/20);ZSEL=ZONES.length-1;markZSel()}else update(true)}
 cv.addEventListener('pointerup',function(){
+  var wasDrag=drag!==null;
   drag=null;MDRAG=null;
+  if(wasDrag&&GUIDE){GUIDE=null;restoreBg()}
   if(MBOX){
     var x0=Math.min(MBOX.x0,MBOX.x1),x1=Math.max(MBOX.x0,MBOX.x1);
     var y0=Math.min(MBOX.y0,MBOX.y1),y1=Math.max(MBOX.y0,MBOX.y1);
@@ -598,7 +772,8 @@ cv.addEventListener('pointerup',function(){
   }
   zEnd();
 });
-cv.addEventListener('pointercancel',function(){drag=null;MDRAG=null;MBOX=null;ZD=null;ZE=null});
+cv.addEventListener('pointercancel',function(){drag=null;MDRAG=null;MBOX=null;ZD=null;ZE=null;if(GUIDE){GUIDE=null;restoreBg()}});
+cv.addEventListener('pointerleave',function(){if(GUIDE){GUIDE=null;restoreBg()}});
 function drawZones(){
   ZONES.forEach(function(z,i){var h=(i*67)%360,x=OX+z.x*S,y=OY+z.y*S,w=z.w*S,hh=z.h*S,on=i===ZSEL;ctx.setLineDash([]);ctx.fillStyle='hsla('+h+',70%,50%,'+(on?.22:.12)+')';ctx.fillRect(x,y,w,hh);ctx.lineWidth=on?3:2;ctx.strokeStyle='hsl('+h+',75%,'+(on?28:38)+'%)';ctx.strokeRect(x,y,w,hh);
     ctx.font='bold 11px Segoe UI,Arial,sans-serif';ctx.textAlign='left';ctx.textBaseline='top';var t=z.name+' • ≥'+z.lux+' lux',tw=ctx.measureText(t).width+8;ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillRect(x+2,y+2,tw,16);ctx.fillStyle='#111';ctx.fillText(t,x+6,y+4);
@@ -621,6 +796,17 @@ $('auto').onclick=function(){
   renderList();update();
 };
 $('clear').onclick=function(){lamps=[];clearSelAfterDelete();renderList();update()};
+$('addbar').onclick=function(){
+  P=readP();if(!P||!(P.L>0&&P.W>0))return;
+  var x=snap(P.L/2),y=snap(P.W/2),step=0.25,k=0;
+  while(k<40&&lamps.some(function(l){return Math.hypot(l.x-x,l.y-y)<0.08})){
+    k++;var dy=Math.ceil(k/2)*step*(k%2?1:-1);
+    y=Math.max(0.1,Math.min(P.W-0.1,snap(P.W/2+dy)));
+  }
+  lamps.push(newBarLamp(x,y));
+  var idx=lamps.length-1;SEL=[idx];sel=idx;updateSelUI();renderList();update();
+};
+$('renum').onclick=renumber;
 $('mmode').onclick=function(){
   MM=!MM;
   if(MM&&ZM)$('zmode').click();
@@ -683,16 +869,23 @@ function renderProp(){$('propcard').hidden=!prop;if(!prop)return;$('prop').inner
 $('prop').addEventListener('click',function(e){var a=e.target.dataset.act;if(!a)return;if(a==='apply'&&prop&&prop.ls){lamps=prop.ls.map(copyL);clearSelAfterDelete();prop=null;renderProp();renderList();update()}else{prop=null;renderProp();update(true)}});
 function isBar(l){return l.type==='bar'}
 function isPanel(l){return l.type==='panel'}
+function barDir(l){return (l&&l.dir==='up')?'up':((l&&l.dir==='side')?'side':'down')}
+function barDrop(l){var d=l?parseFloat(l.drop):0;return isFinite(d)&&d>=0?d:0}
+function barDirLabel(l){var d=barDir(l);return d==='up'?'Chiếu lên':(d==='side'?'Chiếu ngang':'Chiếu xuống')}
+function barDefaultDrop(dir){var d=parseFloat($('bdrop').value);if(!(isFinite(d)&&d>=0))d=0;return dir==='up'&&d<0.05?0.2:d}
 function sizeOf(v){var m=String(v||$('psize').value).match(/(\d+)\D+(\d+)/);return m?[+m[1],+m[2]]:[600,600]}
 function fluxOf(l){return isBar(l)?l.phi*l.len:l.phi}
 function fluxSum(a){return a.reduce(function(t,l){return t+fluxOf(l)},0)}
-function copyL(q){var o={x:q.x,y:q.y,phi:q.phi,beta:q.beta};if(isBar(q)){o.type='bar';o.len=q.len;o.ang=q.ang||0}else if(isPanel(q)){o.type='panel';o.pw=q.pw;o.ph=q.ph;o.ang=q.ang||0}else if(q.cut)o.cut=q.cut;return o}
+function effFluxOf(l){return (isBar(l)&&barDir(l)==='up')?fluxOf(l)*rho()[0]:fluxOf(l)}
+function effFluxSum(a){return a.reduce(function(t,l){return t+effFluxOf(l)},0)}
+function copyL(q){var o={x:q.x,y:q.y,phi:q.phi,beta:q.beta};if(isBar(q)){o.type='bar';o.len=q.len;o.ang=q.ang||0;o.dir=barDir(q);o.drop=barDrop(q)}else if(isPanel(q)){o.type='panel';o.pw=q.pw;o.ph=q.ph;o.ang=q.ang||0}else if(q.cut)o.cut=q.cut;return o}
 function cloneL(l){var o=copyL(l);o.from=l.from===undefined?null:l.from;prep(o,P.h);return o}
-function newLamp(x,y){if($('ptype').value==='bar')return {x:x,y:y,type:'bar',phi:num('bphi')||800,len:num('blen')||1.2,beta:num('bbeta')||120,ang:+$('bang').value||0};if($('ptype').value==='panel'){var z=sizeOf();return {x:x,y:y,type:'panel',phi:num('pnphi')||3200,beta:num('pnbeta')||120,pw:z[0],ph:z[1],ang:+$('bang').value||0}}
+function newBarLamp(x,y){var bd=$('bdir').value||'down';return {x:x,y:y,type:'bar',phi:num('bphi')||800,len:num('blen')||1.2,beta:num('bbeta')||120,ang:+$('bang').value||0,dir:bd,drop:barDefaultDrop(bd)}}
+function newLamp(x,y){if($('ptype').value==='bar')return newBarLamp(x,y);if($('ptype').value==='panel'){var z=sizeOf();return {x:x,y:y,type:'panel',phi:num('pnphi')||3200,beta:num('pnbeta')||120,pw:z[0],ph:z[1],ang:+$('bang').value||0}}
   return {x:x,y:y,phi:P.phi,beta:P.beta,cut:num('cut')||90}}
 function changeType(l,v){
-  delete l.len;delete l.ang;delete l.cut;delete l.pw;delete l.ph;delete l.type;
-  if(v==='bar'){l.type='bar';l.len=num('blen')||1.2;l.phi=num('bphi')||800;l.beta=num('bbeta')||120;l.ang=+$('bang').value||0}
+  delete l.len;delete l.ang;delete l.cut;delete l.pw;delete l.ph;delete l.type;delete l.dir;delete l.drop;delete l.cp;delete l.hEff;
+  if(v==='bar'){var bd=$('bdir').value||'down';l.type='bar';l.len=num('blen')||1.2;l.phi=num('bphi')||800;l.beta=num('bbeta')||120;l.ang=+$('bang').value||0;l.dir=bd;l.drop=barDefaultDrop(bd)}
   else if(v==='panel'){var z=sizeOf();l.type='panel';l.pw=z[0];l.ph=z[1];l.phi=num('pnphi')||3200;l.beta=num('pnbeta')||120;l.ang=+$('bang').value||0}
   else{l.cut=num('cut')||90;l.phi=num('phi')||600;l.beta=num('beta')||60}}
 function renumber(){
@@ -702,11 +895,16 @@ function renumber(){
     rows.forEach(function(r){r.m.sort(function(a,b){return lamps[a].x-lamps[b].x});o=o.concat(r.m)});return o}
   var groups=ZONES.map(function(){return []}),rest=[];
   lamps.forEach(function(l,i){var zi=zoneIdAt(l.x,l.y);if(zi>=0)groups[zi].push(i);else rest.push(i)});
-  groups.forEach(function(g){order=order.concat(reading(g))});order=order.concat(reading(rest));
+  var zOrder=ZONES.map(function(_,i){return i}).sort(function(a,b){return ZONES[a].x-ZONES[b].x||ZONES[a].y-ZONES[b].y||a-b});
+  var zCols=[],curCol=null,zTol=0.15;
+  zOrder.forEach(function(zi){if(curCol&&ZONES[zi].x-curCol.x0<=zTol)curCol.m.push(zi);else{curCol={x0:ZONES[zi].x,m:[zi]};zCols.push(curCol)}});
+  zOrder=[];
+  zCols.forEach(function(c){c.m.sort(function(a,b){return ZONES[a].y-ZONES[b].y||a-b});zOrder=zOrder.concat(c.m)});
+  zOrder.forEach(function(zi){order=order.concat(reading(groups[zi]))});order=order.concat(reading(rest));
   var s2=sel>=0?order.indexOf(sel):-1;
   if(typeof SEL!=='undefined')SEL=SEL.map(function(i){return order.indexOf(i)}).filter(function(i){return i>=0});
   lamps=order.map(function(i){return lamps[i]});sel=s2;if(typeof updateSelUI==='function')updateSelUI();prop=null;renderProp();renderList();update();
-  var mm=$('lampmsg');if(mm)mm.textContent=ZONES.length?'Đã đánh lại số đèn theo thứ tự khu vực: phòng đầu tiên → phòng cuối cùng, trong mỗi phòng từ trái sang phải, từ trên xuống dưới; đèn ngoài mọi khu vực xếp cuối.':'Đã đánh lại số đèn từ trái sang phải, từ trên xuống dưới.'}
+  var mm=$('lampmsg');if(mm)mm.textContent=ZONES.length?'Đã đánh lại số đèn theo khu vực từ trái sang phải (cùng cột thì từ trên xuống dưới), trong mỗi khu vực từ trái sang phải, từ trên xuống dưới; đèn ngoài mọi khu vực xếp cuối.':'Đã đánh lại số đèn từ trái sang phải, từ trên xuống dưới.'}
 
 function ct(l,x,y){return fixE(l,x,y,l.x,l.y)}
 function mkGrid(){var c=Math.max(P.L,P.W)/36,nx=Math.max(2,Math.ceil(P.L/c)),ny=Math.max(2,Math.ceil(P.W/c)),gx=[],gy=[];for(var j=0;j<ny;j++)for(var i=0;i<nx;i++){gx.push((i+.5)*P.L/nx);gy.push((j+.5)*P.W/ny)}return {gx:gx,gy:gy,m:gx.length}}
@@ -731,16 +929,16 @@ function runAdvice(regs){
     var WO=WZ.length>0,gz=g.z;
     function tr(l,lz,k){if(!WO)return 1;if(gz[k]>=0&&gz[k]===lz)return 1;return rayZonesTransmission(l.x,l.y,g.gx[k],g.gy[k])}
     var base=new Float64Array(g.m);fix.forEach(function(l){var lz=WO?zoneIdAt(l.x,l.y):-1;for(var k=0;k<g.m;k++)base[k]+=fixE(l,g.gx[k],g.gy[k],l.x,l.y)*tr(l,lz,k)});
-    var ff=fluxSum(fix);
+    var ff=effFluxSum(fix);
     function ev(cl){var f=new Float64Array(base),k,s=0,sz=0,mn=1e18;
       cl.forEach(function(l){var lz=WO?zoneIdAt(l.x,l.y):-1;for(k=0;k<g.m;k++)f[k]+=fixE(l,g.gx[k],g.gy[k],l.x,l.y)*tr(l,lz,k)});
       for(k=0;k<g.m;k++)s+=f[k];
       if(WO&&refl){var zs={},zn={},id,dsum=s*P.mf,Dfl=dsum*(S0/g.m);
         for(k=0;k<g.m;k++){id=gz[k];zs[id]=(zs[id]||0)+f[k]*P.mf;zn[id]=(zn[id]||0)+1}
-        var ratio=Math.max(0,(ff+fluxSum(cl))*P.k*P.mf-Dfl)/Math.max(Dfl,1e-9),sz2=0,mn2=1e18;
+        var ratio=Math.max(0,(ff+effFluxSum(cl))*P.k*P.mf-Dfl)/Math.max(Dfl,1e-9),sz2=0,mn2=1e18;
         zc.forEach(function(q){var v=f[q]*P.mf+ratio*zs[gz[q]]/zn[gz[q]];sz2+=v;if(v<mn2)mn2=v});
         var az2=sz2/zc.length;return {avg:az2,u0:az2>0?mn2/az2:0}}
-      var dm=s/g.m*P.mf,ind=refl?Math.max(0,(ff+fluxSum(cl))*P.k*P.mf/S0-dm):0;zc.forEach(function(q){sz+=f[q];if(f[q]<mn)mn=f[q]});var az=sz/zc.length*P.mf+ind;return {avg:az,u0:az>0?(mn*P.mf+ind)/az:0}}
+      var dm=s/g.m*P.mf,ind=refl?Math.max(0,(ff+effFluxSum(cl))*P.k*P.mf/S0-dm):0;zc.forEach(function(q){sz+=f[q];if(f[q]<mn)mn=f[q]});var az=sz/zc.length*P.mf+ind;return {avg:az,u0:az>0?(mn*P.mf+ind)/az:0}}
     function good(e){return e.avg>=r.target&&e.u0>=r.u0-1e-9}
     var cur=ev(mov),nm='<b>'+esc(r.name)+'</b>'+(r.type?' ('+esc(r.type)+')':'');
     if(good(cur)){items.push('<li>'+nm+': đã đạt (E ≈ '+fmt(cur.avg,0)+' lux, U₀ ≈ '+fmt(cur.u0,2)+'; mong muốn ≥ '+fmt(r.target,0)+' lux, U₀ ≥ '+fmt(r.u0,1)+'). Giữ nguyên.</li>');return}
@@ -791,16 +989,28 @@ function autoZones(){
   zmsg('Đã gợi ý '+ZONES.length+' khu vực từ các nhãn trên bản vẽ. Đây chỉ là gợi ý thô (chia theo khoảng cách giữa các nhãn), hãy chỉnh lại x, y, rộng, cao cho đúng với từng phòng.')}
 function drawLamps(){
   lamps.forEach(function(l,i){
-    var px=OX+l.x*S,py=OY+l.y*S,bar=isBar(l),a=(l.ang||0)*Math.PI/180,hx=bar?Math.cos(a)*l.len/2*S:0,hy=bar?Math.sin(a)*l.len/2*S:0,r=l.D/2*S,gr0=bar?Math.max(10,Math.min(r,26)):Math.max(18,Math.min(r,70)),act=(i===sel||isSel(i));
+    var px=OX+l.x*S,py=OY+l.y*S,bar=isBar(l),bd=bar?barDir(l):'down',a=(l.ang||0)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),hx=bar?ca*l.len/2*S:0,hy=bar?sa*l.len/2*S:0,r=l.D/2*S,gr0=bar?Math.max(10,Math.min(r,26)):Math.max(18,Math.min(r,70)),act=(i===sel||isSel(i));
     ctx.save();ctx.beginPath();ctx.rect(OX,OY,P.L*S,P.W*S);ctx.clip();
-    var gr=ctx.createRadialGradient(px,py,0,px,py,gr0);gr.addColorStop(0,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(px,py,gr0,0,7);ctx.fill();
-    ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1;ctx.beginPath();
-    if(bar){ctx.arc(px-hx,py-hy,r,a+Math.PI/2,a+Math.PI*1.5);ctx.arc(px+hx,py+hy,r,a-Math.PI/2,a+Math.PI/2);ctx.closePath()}else ctx.arc(px,py,r,0,7);
+    if(bd!=='side'){
+      var gr=ctx.createRadialGradient(px,py,0,px,py,gr0);gr.addColorStop(0,bd==='up'?'rgba(255,235,170,.45)':'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(px,py,gr0,0,7);ctx.fill();
+    }
+    ctx.setLineDash(bd==='up'?[3,4]:[5,4]);ctx.strokeStyle=bd==='up'?'rgba(255,220,120,.9)':'rgba(255,255,255,.8)';ctx.lineWidth=1;ctx.beginPath();
+    if(bar&&bd==='side'){
+      var ex=-sa,ey=ca,fr=Math.max(18,Math.min(Math.max(P.L,P.W)*S*.45,Math.max(0.5,l.hEff||P.h)*S*1.1));
+      var na=Math.atan2(ey,ex),hb=Math.min(Math.PI/2,l.beta*Math.PI/360);
+      ctx.moveTo(px-hx,py-hy);ctx.lineTo(px+hx,py+hy);
+      ctx.lineTo(px+hx+Math.cos(na-hb)*fr,py+hy+Math.sin(na-hb)*fr);
+      ctx.lineTo(px-hx+Math.cos(na+hb)*fr,py-hy+Math.sin(na+hb)*fr);
+      ctx.closePath();
+    }else if(bar){ctx.arc(px-hx,py-hy,r,a+Math.PI/2,a+Math.PI*1.5);ctx.arc(px+hx,py+hy,r,a-Math.PI/2,a+Math.PI/2);ctx.closePath()}else ctx.arc(px,py,r,0,7);
     ctx.stroke();ctx.restore();ctx.setLineDash([]);
-    if(bar){ctx.lineCap='round';ctx.lineWidth=3.5;ctx.strokeStyle=act?'#ff3b30':'#111';ctx.beginPath();ctx.moveTo(px-hx,py-hy);ctx.lineTo(px+hx,py+hy);ctx.stroke();ctx.lineWidth=1.8;ctx.strokeStyle='#fff';ctx.stroke();ctx.lineCap='butt'}
+    if(bar){
+      ctx.lineCap='round';ctx.lineWidth=3.5;ctx.strokeStyle=act?'#ff3b30':(bd==='up'?'#b45309':(bd==='side'?'#0369a1':'#111'));ctx.beginPath();ctx.moveTo(px-hx,py-hy);ctx.lineTo(px+hx,py+hy);ctx.stroke();ctx.lineWidth=1.8;ctx.strokeStyle=bd==='up'?'#fef3c7':(bd==='side'?'#e0f2fe':'#fff');ctx.stroke();ctx.lineCap='butt';
+      if(bd==='side'){var ex2=-sa,ey2=ca,al=18,ax=px+ex2*al,ay=py+ey2*al;ctx.strokeStyle=act?'#ff3b30':'#0369a1';ctx.fillStyle=act?'#ff3b30':'#0369a1';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(ax,ay);ctx.stroke();var hx1=ax-ex2*6-ey2*4,hy1=ay-ey2*6+ex2*4,hx2=ax-ex2*6+ey2*4,hy2=ay-ey2*6-ex2*4;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(hx1,hy1);ctx.lineTo(hx2,hy2);ctx.closePath();ctx.fill()}
+    }
     if(isPanel(l)){var qw=Math.max(8,Math.max(l.pw||600,l.ph||600)/1000*S),qh=Math.max(8,Math.min(l.pw||600,l.ph||600)/1000*S);ctx.save();ctx.translate(px,py);ctx.rotate((l.ang||0)*Math.PI/180);ctx.fillStyle='rgba(255,255,255,.78)';ctx.fillRect(-qw/2,-qh/2,qw,qh);ctx.lineWidth=act?2.5:1.2;ctx.strokeStyle=act?'#ff3b30':'#111';ctx.strokeRect(-qw/2,-qh/2,qw,qh);ctx.restore()}
-    ctx.beginPath();ctx.arc(px,py,bar?4.5:(isPanel(l)?6.5:Math.max(8,(l.cut||90)/2000*S)),0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=bar?(act?2:1):(act?3:1.5);ctx.strokeStyle=act?'#ff3b30':'#111';ctx.stroke();
-    ctx.fillStyle='#111';ctx.font='bold '+(bar?7:(isPanel(l)?8:10))+'px Segoe UI,Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,px,py+.5)})
+    ctx.beginPath();ctx.arc(px,py,bar?5.5:(isPanel(l)?6.5:Math.max(8,(l.cut||90)/2000*S)),0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=bar?(act?2:1.2):(act?3:1.5);ctx.strokeStyle=act?'#ff3b30':(bar&&bd==='up'?'#b45309':(bar&&bd==='side'?'#0369a1':'#111'));ctx.stroke();
+    ctx.fillStyle='#111';ctx.font='bold '+(bar?7:(isPanel(l)?8:10))+'px Segoe UI,Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(bar&&bd==='up'?(i+1)+'↑':(i+1),px,py+.5)})
 }
 function renderZoneList(){if(ZSEL>=ZONES.length)ZSEL=-1;
   if(!ZONES.length){$('zones').innerHTML='<p class="hint">Chưa có khu vực nào. Bấm “Vẽ / sửa khu vực” rồi kéo trên sơ đồ để khoanh từng phòng, hoặc “Gợi ý khu vực từ nhãn bản vẽ”.</p>';return}
@@ -850,7 +1060,7 @@ function renderGrid(scale){
 ['cc','cw','kmode','refl'].forEach(function(id){$(id).addEventListener('change',update)});
 $('gstep').addEventListener('input',function(){if(OK)update(true)});
 var PK='spotlight.v1.projects',AK='spotlight.v1.auto',saveT=0;
-var FIDS=FIELDS.map(function(f){return f[0]}).concat(['room','cc','cw','kmode','refl','gstep','ptype','cut','psize','pnphi','pnbeta','blen','bphi','bbeta','bang','cmode']);
+var FIDS=FIELDS.map(function(f){return f[0]}).concat(['room','cc','cw','kmode','refl','gstep','ptype','cut','psize','pnphi','pnbeta','blen','bphi','bbeta','bang','bdir','bdrop','cmode']);
 var PROJ={locs:[{name:'Vị trí 1',state:null,plan:null}],cur:0};
 function msg(t,bad){var e=$('pmsg');e.textContent=t;e.style.color=bad?'var(--bad)':'var(--mut)'}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -864,7 +1074,7 @@ function setState(s){
     else if(el.type==='text'){el.value=String(v)}
     else{var n=parseFloat(v);if(isFinite(n))el.value=n}});
   typeUI();
-  lamps=s.lamps.slice(0,300).filter(function(l){return l&&isFinite(l.x)&&isFinite(l.y)&&isFinite(l.phi)&&isFinite(l.beta)}).map(function(l){var o={x:+l.x,y:+l.y,phi:+l.phi,beta:+l.beta};if(l.type==='bar'&&isFinite(l.len)&&l.len>0){o.type='bar';o.len=+l.len;o.ang=isFinite(l.ang)?+l.ang:0}else if(l.type==='panel'&&isFinite(l.pw)&&l.pw>0&&isFinite(l.ph)&&l.ph>0){o.type='panel';o.pw=+l.pw;o.ph=+l.ph;o.ang=isFinite(l.ang)?+l.ang:0}else if(isFinite(l.cut)&&l.cut>0)o.cut=+l.cut;return o});
+  lamps=s.lamps.slice(0,300).filter(function(l){return l&&isFinite(l.x)&&isFinite(l.y)&&isFinite(l.phi)&&isFinite(l.beta)}).map(function(l){var o={x:+l.x,y:+l.y,phi:+l.phi,beta:+l.beta};if(l.type==='bar'&&isFinite(l.len)&&l.len>0){o.type='bar';o.len=+l.len;o.ang=isFinite(l.ang)?+l.ang:0;o.dir=barDir(l);o.drop=barDrop(l)}else if(l.type==='panel'&&isFinite(l.pw)&&l.pw>0&&isFinite(l.ph)&&l.ph>0){o.type='panel';o.pw=+l.pw;o.ph=+l.ph;o.ang=isFinite(l.ang)?+l.ang:0}else if(isFinite(l.cut)&&l.cut>0)o.cut=+l.cut;return o});
   ZONES=(Array.isArray(s.zones)?s.zones:[]).slice(0,60).filter(function(z){return z&&isFinite(z.x)&&isFinite(z.y)&&isFinite(z.w)&&isFinite(z.h)}).map(function(z){var t=+z.type,ty=(t>=0&&t<ZT.length)?t:0;return {name:String(z.name||'Khu vực').slice(0,40),type:ty,lux:(isFinite(z.lux)&&z.lux>=0)?+z.lux:ZT[ty][1],u0:(isFinite(z.u0)&&z.u0>=0&&z.u0<=1)?+z.u0:ZT[ty][2],x:+z.x,y:+z.y,w:+z.w,h:+z.h,walls:(z.walls&&typeof z.walls==='object')?JSON.parse(JSON.stringify(z.walls)):undefined}});
   LABELS=(Array.isArray(s.labels)?s.labels:[]).slice(0,300).filter(function(b){return b&&b.t&&isFinite(b.x)&&isFinite(b.y)}).map(function(b){return {t:String(b.t).slice(0,40),x:+b.x,y:+b.y}});
   clearSelAfterDelete();prop=null;renderProp();renderList();renderZoneList();update();
@@ -994,7 +1204,7 @@ function exportPdf(){
     x.fillStyle='#5d6675';x.font='17px '+F;wrap('Ô lưới '+fmt(gst,2)+' × '+fmt(gst,2)+' m: '+nc+' cột theo chiều dài, '+nr+' hàng theo chiều rộng. Số ở tiêu đề là tọa độ tâm ô (m), số trong ô là độ rọi (lux), ● kèm số là đèn nằm trong ô.',1100,24);y+=8;
     tbl(gh,gr,gcw,Math.max(46,gfs*2+18),gfs);
     title('Danh sách đèn (m, gốc ở góc trên trái)');
-    tbl(['#','Loại','x (m)','y (m)','Φ|(lm; thanh: lm/m)','Góc (°)','Dài (m)|Lỗ khoét (mm)','Hướng (°)','Cách tường|trái (m)','Cách tường|phải (m)','Cách tường|trên (m)','Cách tường|dưới (m)'],lamps.map(function(l,k){var b=isBar(l);return [k+1,b?'Thanh/dây':(isPanel(l)?'Vuông':'Tròn'),fmt(l.x,2),fmt(l.y,2),fmt(l.phi,0),fmt(l.beta,0),b?fmt(l.len,2)+' m':(isPanel(l)?(l.pw+'×'+l.ph+' mm'):fmt(l.cut||90,0)+' mm'),(b||isPanel(l))?fmt(l.ang||0,0):'–',fmt(l.x,2),fmt(P.L-l.x,2),fmt(l.y,2),fmt(P.W-l.y,2)]}),[48,80,70,70,120,66,118,76,120,120,106,106],48,16)}
+    tbl(['#','Loại','x (m)','y (m)','Φ|(lm; thanh: lm/m)','Góc (°)','Dài (m)|Lỗ khoét (mm)','Hướng (°)','Hướng|chiếu','Cách trần|(m)','Trái (m)','Phải (m)','Trên (m)','Dưới (m)'],lamps.map(function(l,k){var b=isBar(l);return [k+1,b?'Thanh/dây':(isPanel(l)?'Vuông':'Tròn'),fmt(l.x,2),fmt(l.y,2),fmt(l.phi,0),fmt(l.beta,0),b?fmt(l.len,2)+' m':(isPanel(l)?(l.pw+'×'+l.ph+' mm'):fmt(l.cut||90,0)+' mm'),(b||isPanel(l))?fmt(l.ang||0,0):'–',b?barDirLabel(l):'–',b?fmt(barDrop(l),2):'–',fmt(l.x,2),fmt(P.L-l.x,2),fmt(l.y,2),fmt(P.W-l.y,2)]}),[38,76,62,62,102,58,100,66,92,76,92,92,92,92],48,15)}
   try{
     PROJ.locs.forEach(function(loc,li){
       PROJ.cur=li;PLAN=loc.plan||null;
@@ -1334,8 +1544,8 @@ $('pok').onclick=function(){
   var nl=LABELS.filter(function(b){return zoneTypeOf(b.t)>=0}).length,nw=[],tot=0,nl2=[],sc=V.d.vp.scale;
   PD.types.forEach(function(t){if(!t.use)return;var cnt=0;
     t.pts.forEach(function(p){if(tot>=300)return;var x=r2((p.x-R.x)*mpp),y=r2((p.y-R.y)*mpp);if(x<0||y<0||x>L||y>W)return;
-      if(t.kind==='bar'){var len,ang;if(p.k==='l'){len=p.len*mpp;ang=p.ang}else if(p.k==='r'){len=Math.max(p.w,p.h)*sc*mpp;ang=p.w>=p.h?0:90}else{len=num('blen')||1.2;ang=+$('bang').value||0}
-        nw.push({x:x,y:y,type:'bar',phi:t.phi,len:r2(Math.max(.1,len)),beta:t.beta,ang:ang})}
+      if(t.kind==='bar'){var len,ang,bd0=$('bdir').value||'down';if(p.k==='l'){len=p.len*mpp;ang=p.ang}else if(p.k==='r'){len=Math.max(p.w,p.h)*sc*mpp;ang=p.w>=p.h?0:90}else{len=num('blen')||1.2;ang=+$('bang').value||0}
+        nw.push({x:x,y:y,type:'bar',phi:t.phi,len:r2(Math.max(.1,len)),beta:t.beta,ang:ang,dir:bd0,drop:barDefaultDrop(bd0)})}
       else if(t.kind==='panel'){var zs=sizeOf(t.size),ang0=+$('bang').value||0,pw0=zs[0],ph0=zs[1];if(p.k==='r'){ang0=p.w>=p.h?0:90;pw0=Math.max(zs[0],zs[1]);ph0=Math.min(zs[0],zs[1])}nw.push({x:x,y:y,type:'panel',phi:t.phi,beta:t.beta,pw:pw0,ph:ph0,ang:ang0})}
       else nw.push({x:x,y:y,phi:t.phi,beta:t.beta,cut:t.cut});
       cnt++;tot++});
